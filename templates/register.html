@@ -5,134 +5,146 @@
 Register - Receipt Wallet
 {% endblock %}
 
-<!-- ====================AUTH HEADER=========================== -->
+<!-- ==================== AUTH HEADER ==================== -->
+
 {% block navbar %}
+
 <header class="auth-header bg-white border-bottom">
     <div class="container">
+
         <div class="d-flex align-items-center justify-content-between py-3">
+
             <!-- Logo -->
             <h5>
                 <a class="navbar-brand fw-bold text-primary d-flex align-items-center" href="/">
-                    <span class="wallet-icon"><i class="bi bi-wallet-fill"></i></span>
-                    <span class="receipt">Receipt</span> <span class="wallet">Wallet</span>
+
+                    <span class="wallet-icon">
+                        <i class="bi bi-wallet-fill"></i>
+                    </span>
+
+                    <span class="receipt">Receipt</span>
+                    <span class="wallet"> Wallet</span>
+
                 </a>
             </h5>
+
             <!-- Login Link -->
             <div class="small">
-                <span class="text-dark">Already have an account?</span>
-                <a href="{% url 'login' %}" class="text-primary fw-semibold text-decoration-none ms-1">Login</a>
+
+                <span class="text-dark fs-6 fst-italic">
+                    Already have an account?
+                </span>
+
+                <a href="{% url 'login' %}" class="text-primary fw-semibold text-decoration-none ms-1">
+                    Login
+                </a>
+
             </div>
 
         </div>
+
     </div>
 
 </header>
 
 {% endblock %}
 
+
+<!-- ==================== REGISTER SECTION ==================== -->
+
 {% block content %}
+
 <section class="register-auth-page">
     <div class="container">
-        <div class="row g-3">
-            <div class="col-md-6 d-none d-md-block">
 
+        <div class="row g-3 justify-content-center">
+
+            <!-- Left Side -->
+            <div class="col-lg-6 d-none d-md-block">
             </div>
 
 
-            <div class="col-md-6 py-5">
-                <div class="card auth-card p-5 ">
+            <!-- Right Side: Registration Form -->
+            <div class="col-lg-6 col-md-8 col-12 py-4 py-lg-5">
 
+                <div class="card auth-card p-3 p-sm-4 p-lg-5">
+
+                    <!-- Form Heading -->
                     <div class="text-center mb-4">
-                        <h2 class="fw-bold auth-title">Create Your Account</h2>
-                        <p class="auth-subtitle">Join Receipt Wallet Today</p>
+
+                        <h2 class="fw-bold auth-title">
+                            Create Your Account
+                        </h2>
+
+                        <p class="auth-subtitle">
+                            Join Receipt Wallet Today
+                        </p>
+
                     </div>
 
-                    <!-- Register FORM -->
+
+                    <!-- ==================== FORM ==================== -->
+
                     <form method="post">
                         {% csrf_token %}
 
-
                         <!-- Full Name -->
-
                         <div class="mb-3">
 
                             <div class="input-group">
-
                                 <span class="input-group-text auth-icon">
                                     <i class="bi bi-person"></i>
                                 </span>
 
-                                {{ form.first_name }}
-
+                                <input type="text" name="first_name" class="form-control py-3"
+                                    placeholder="Enter your full name" id="full_name" maxlength="150" required>
                             </div>
-
                             {{ form.first_name.errors }}
-
                         </div>
 
 
-
-                        <!-- Email -->
-
-                        <!-- Email -->
-
+                        <!-- Email Address -->
                         <div class="mb-3">
 
                             <div class="input-group">
-
                                 <span class="input-group-text auth-icon">
                                     <i class="bi bi-envelope"></i>
                                 </span>
 
-                                {{ form.username }}
-
+                                <input type="email" name="username" class="form-control py-3"
+                                    placeholder="Enter your email address" id="email" required>
                             </div>
-
                             {{ form.username.errors }}
-
                         </div>
 
 
-
                         <!-- Password -->
-
-                        <!-- Password -->
-
                         <div class="mb-3">
 
                             <div class="input-group">
-
                                 <span class="input-group-text auth-icon">
                                     <i class="bi bi-lock"></i>
                                 </span>
 
-                                {{ form.password1 }}
-
+                                <input type="password" name="password1" class="form-control py-3"
+                                    placeholder="Create a password" id="password" required>
                             </div>
-
                             {{ form.password1.errors }}
-
                         </div>
 
 
-                        <!--Confirm  Password -->
-
                         <!-- Confirm Password -->
-
                         <div class="mb-4">
 
                             <div class="input-group">
-
                                 <span class="input-group-text auth-icon">
                                     <i class="bi bi-shield-lock"></i>
                                 </span>
 
-                                {{ form.password2 }}
-
+                                <input type="password" name="password2" class="form-control py-3"
+                                    placeholder="Confirm your password" id="confirm_password" required>
                             </div>
-
                             {{ form.password2.errors }}
-
                         </div>
 
 
@@ -141,32 +153,38 @@ Register - Receipt Wallet
                         {{ form.non_field_errors }}
 
 
+                        <!-- Register Button -->
                         <div class="d-grid mb-3">
 
                             <button type="submit" class="btn btn-primary btn-lg">
-
                                 Register
-
                             </button>
-
                         </div>
-
-
 
                     </form>
 
+
                     <!-- Login Link -->
+
                     <div class="text-center">
-                        <p class="text-secondary">Already have an account?
-                            <a href="{% url 'login' %}" class="text-primary fw-bold text-decoration-none">Login Now</a>
+
+                        <p class="text-secondary fst-italic">
+                            Already have an account?
+                            <a href="{% url 'login' %}" class="text-primary  fw-semibold text-decoration-none">
+                                Login Now
+                            </a>
                         </p>
 
                     </div>
 
                 </div>
+
             </div>
+
         </div>
+
     </div>
 
 </section>
+
 {% endblock %}

@@ -19,7 +19,6 @@
   <!-- Custome CSS -->
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
 
-
 </head>
 
 <body>
@@ -56,7 +55,7 @@
           </li>
 
           <li class="nav-item">
-            <a class="nav-link" href="/#About">ABOUT</a>
+            <a class="nav-link" href="/#about">ABOUT</a>
           </li>
 
         </ul>
@@ -74,15 +73,15 @@
   </nav>
   {% endblock %}
 
-  <!-- Main Content -->
+
+  <!-- =================Main Content========================= -->
    <main>
   {% block content %}
   {% endblock %}
   </main>
 
 
-
-  <!-- Footer -->
+  <!-- =================== Footer ================================== -->
    {% block footer %}
   <footer class="bg-white border-top">
     <div class="container py-4">
@@ -101,7 +100,6 @@
         </div>
 
         <div class="col-md-6 text-center text-md-end">
-
           <a href="/" class="text-decoration-none text-secondary me-3">Home</a>
           <a href="/#features" class="text-decoration-none text-secondary me-3">Features</a>
           <a href="/#about" class="text-decoration-none text-secondary">About</a>
@@ -124,10 +122,7 @@
     integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
     crossorigin="anonymous"></script>
 
-
-
   <!-- Custome Javascript -->
   <script src="{% static 'js/script.js' %}"></script>
 </body>
-
 </html>

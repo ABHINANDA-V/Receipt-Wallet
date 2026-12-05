@@ -6,7 +6,6 @@ Home-Receipt Wallet
 {% endblock %}
 
 
-
 {% block content %}
 
 <!--===========================Hero Section============================-->
@@ -14,7 +13,7 @@ Home-Receipt Wallet
 <section class="home-hero py-5">
   <div class="container">
 
-    <div class="row py-5">
+    <div class="row py-3 align-items-center">
 
       <!-- Left side Text Content -->
       <div class="col-lg-6">
@@ -28,33 +27,44 @@ Home-Receipt Wallet
           <h2 class="fs-2 fw-semibold hero-subtitle">
             Save, Track and Manage Your Bills
             and Warranties Digitally
-            </h2>
+          </h2>
 
-            <p class="fs-5 hero-description mb-4">
-              Keep all your purchase Receipts and warranty details in one place!</p>
+          <p class="fs-5 hero-description mb-4">
+            Keep all your purchase Receipts and warranty details in one place!</p>
 
-            <!--Action Buttons-->
-            <div class="d-flex flex-wrap gap-3">
-              <a href="#features" class="btn btn-primary fw-bold hero-button  px-3 py-2">Get Started <i class="bi bi-arrow-right ms-2"></i></a>
-              <a href="#features" class="btn btn-outline-primary fw-bold hero-button px-3 py-2">Learn More</a>
-            </div>
+          <!--Action Buttons-->
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#features" class="btn btn-primary fw-bold hero-button  px-3 py-2">Get Started <i
+                class="bi bi-arrow-right ms-2"></i></a>
+            <a href="#features" class="btn btn-outline-primary fw-bold hero-button px-3 py-2">Learn More</a>
+          </div>
         </div>
 
       </div>
 
       <!-- Right side Picture -->
-      <div class="col-lg-6 text-center d-none d-lg-block">
+      <div class="col-lg-6 col-12 text-center mt-4 mt-lg-0">
         <img src="{% static 'images/receipt-wallet-illustration.jpg' %}" alt="" class="img-fluid hero-image">
 
       </div>
     </div>
+  </div>
+
+
+  <!--===================================== Feature Section =================================== -->
+<section class="Features-section mb-3" id="features">
+  <div class="container">
+
+    <!-- Features Heading -->
+    <div class="text-center mb-4">
+      <h2 class="fw-bold section-title">Our Features</h2>
+      <p class="section-description">
+        Everything you need to manage your bills and warranties easily.
+      </p>
     </div>
 
-
     <!-- Feature Cards -->
-
-    <div class="container">
-    <div class="row row-cols-1 row-cols-md-4 g-3">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
 
       <div class="col">
         <div class="card feature-card text-center p-4">
@@ -64,7 +74,6 @@ Home-Receipt Wallet
           <h5 class="feature-text">Upload Bills</h5>
         </div>
       </div>
-
 
       <div class="col">
         <div class="card feature-card text-center p-4">
@@ -95,6 +104,49 @@ Home-Receipt Wallet
 
     </div>
   </div>
+  </section>
+
+  <!--======================== ABOUT SECTION=============================== -->
+    <section class="about-section py-5" id="about">
+      <div class="container about-section-container py-5">
+        <div class="row align-items-center g-4">
+
+          <!-- About Image -->
+          <div class="col-lg-5 text-center">
+            <img src="{% static 'images/about-image.png' %}" alt="Receipt Wallet"
+              class="img-fluid about-image">
+          </div>
+
+          <!-- About Content -->
+          <div class="col-lg-7">
+            <h2 class="fw-bold section-title mb-3">
+              About Receipt Wallet
+            </h2>
+            <p class="about-description">
+              Receipt Wallet is a simple digital solution designed
+              to help users store and manage their purchase receipts
+              and warranty details in one place.
+            </p>
+
+            <p class="about-description">
+              Instead of keeping paper bills and warranty cards,
+              users can upload and organize them digitally.
+              They can easily search for their purchase details
+              and keep track of warranty periods.
+            </p>
+
+            <p class="about-description">
+              Receipt Wallet helps users save time, reduce paper
+              clutter and stay organized by keeping important
+              purchase information easily accessible.
+            </p>
+
+          </div>
+
+        </div>
+      </div>
+
+    </section>
 
 </section>
 

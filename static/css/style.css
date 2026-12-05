@@ -4,20 +4,21 @@
     padding: 0;
     box-sizing: border-box;
 }
-/* Website Color Theme */
+
+/*================ Website Color Theme ==================== */
 :root
 {
     --primary-color:rgb(7, 7, 83);
     --secondary-color:rgb(179, 91, 19);
     --tertiary-color:rgb(119, 119, 170);
-    --box-shadow: 0 4px 16px rgba(47, 36, 118, 0.5);
-    
+    --box-shadow: 0 4px 16px rgba(47, 36, 118, 0.5);   
 }
-/* Navbar and Footer */
+
+/* ==================================Navbar ============================== */
+/* Navbar */
 .navbar
 {
-    box-shadow:var(--box-shadow);
-    
+    box-shadow:var(--box-shadow);    
 }
 
 /* Navbar logo */
@@ -40,8 +41,6 @@
 {
     color:var(--secondary-color)
 }
-
-
 
 
 /* Navbar Links */
@@ -74,7 +73,12 @@
     border: none;
 }
 
-/* Footer */
+#features #about
+{
+    scroll-margin-top: 90px;
+}
+
+/* ==================== Footer ===================== */
 footer
 {
     font-size: 14px;
@@ -85,26 +89,18 @@ footer
 }
 
 
-
-
-
-/* HOME PAGE - HERO SECTION */
-
+/* ============================= HOME PAGE ==================================  */
+/* ------HERO SECTION--------- */
 .home-hero
 {
-    background-color: linear-gradient(135deg,#7d8797,
-        #e5efff);
-        
     color: #102c60;
     overflow: hidden;
-
 }
 
 /* Main Heading */
 .hero-title
 {
     color: var(--primary-color);
-    /* letter-spacing: -1.5px; */
     font-family: Georgia, 'Times New Roman', Times, serif;
 }
 
@@ -129,19 +125,15 @@ footer
     border-radius: 15px;
 }
 
-.hero-button:hover
-{
-    background-color: var(--secondary-color);
-    border: none;
-
-}
 .hero-image
 {
-    width: 60%;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
 }
 
 
-/* Feature Card */
+/* =========================Feature Section========================== */
 .feature-icon
 {
     font-size: 35px;
@@ -156,6 +148,37 @@ footer
 {
     border-radius: 10px;
     box-shadow: 0 4px  10px rgba(57, 33, 93, 0.5);
+}
+
+
+/* ==================================== ABOUT SECTION ======================= */
+.section-title
+{
+    color: var(--primary-color);
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+.section-description
+{
+    color: var(--tertiary-color);
+}
+.about-section-container
+{
+    background-color:#f8f9fc;    
+
+}
+
+.about-description
+{
+    color:var(--tertiary-color);
+    font-size: 17px;
+    line-height: 1.7;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+.about-image
+{
+    width: 100%;
+    max-width: 350px;
+    height: auto;
 }
 
 
@@ -184,8 +207,7 @@ footer
 }
 .auth-card
 {
-    margin-left: 30px;
-    width: 90%;
+    width: 100%;
     border:none;
     box-shadow: var(--box-shadow);
     border-radius: 10px;
@@ -219,30 +241,37 @@ footer
 ============================================== */
 .dashboard-wrapper
 {
-    /* background-color: #102c60; */
     min-height: calc(100vh - 65px);
+}
+.welcome
+{
+    color: var(--primary-color);
+    font-size: 20px;
+    font-weight: bold;
+    font-style: italic;
 }
 
 .sidebar
 {
     background-color: var(--primary-color);
 }
-.dashboard-title
-{
-    color: #7d8797;
-}
 
 .dashboard-sidebar
 {
-    background-color: aqua;
+    background-color: var(--primary-color);
     min-height: calc(100vh - 65px);
     border-right: 1px solid blue;
+}
+.btn-close
+{
+    background-color: white;
+    border-radius: 50%;
 }
 
 /* Sidebar Links */
 .dashboard-sidebar .nav-link
 {
-    color:var(--tertiary-color);
+    color:white;
     font-weight: 500;
     border-radius: 8px;
     padding: 12px 15px;
@@ -253,11 +282,36 @@ footer
     color:white;
 }
 
+/* ================ Dashboard Footer =====================*/
+/* Footer */
+footer
+{
+    font-size: 14px;
+}
+.footer-para
+{
+    color: var(--primary-color);
+}
+
 
 
 
 
 /* =================MEDIA QUERY========= */
+/* Homepage Mobile Responsive */
+@media(max-width:767.98px)
+{
+    .hero-subtitle
+    {
+        font-size: 1.5rem!important;
+    }
+    .hero-description
+    {
+        font-size: 1rem!important;
+    }
+}
+
+
 /* login page */
 @media(max-width:767.98px){
     .register-auth-page .login-auth-page

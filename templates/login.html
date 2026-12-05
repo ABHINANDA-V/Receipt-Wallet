@@ -1,74 +1,60 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static %} 
 
-{% block title %}
-Login - Receipt Wallet
-{% endblock %}
-
+{% block title %} Login - Receipt Wallet {% endblock %}
 
 <!-- ====================Auth Header===================================== -->
 {% block navbar %}
 <header class="auth-header">
     <div class="container">
         <div class="d-flex align-items-center justify-content-between py-3">
+            <!-- logo -->
             <h5>
                 <a class="navbar-brand fw-bold text-primary d-flex align-items-center" href="/">
                     <span class="wallet-icon"><i class="bi bi-wallet-fill"></i></span>
-                    <span class="receipt">Receipt</span> <span class="wallet">Wallet</span>
+                    <span class="receipt">Receipt</span>
+                    <span class="wallet">Wallet</span>
                 </a>
             </h5>
 
             <div class="small">
-                <span class="text-dark">Don't have an account?</span>
+                <span class="text-dark fs-6 fst-italic">Don't have an account?</span>
                 <a href="{% url 'register' %}" class="text-primary fw-semibold text-decoration-none ms-1">Register</a>
             </div>
-
-
         </div>
-
     </div>
-
 </header>
 {% endblock %}
 
+
+<!--================================ LOGIN SECTION =========================================== -->
 {% block content %}
 <section class="login-auth-page">
     <div class="container">
-        <div class="row g-3">
+
+        <div class="row g-3 justify-content-center">
+
             <div class="col-lg-6 d-none d-lg-block">
+
             </div>
 
+            <!-- Login Form Section -->
+            <div class="col-lg-6 col-md-8 col-12 py-4 py-lg-5">
 
-            <div class="col-md-6 py-5">
-                <div class="card auth-card p-5 ">
-
+                <div class="card auth-card p-3 p-sm-4 p-lg-5">
                     <div class="text-center mb-4">
                         <h2 class="fw-bold auth-title">Login to Your Account</h2>
                         <p class="auth-subtitle">Enter your Credentials</p>
                     </div>
 
+                    {% if messages %} {% for message in messages %}
 
-
-                    {% if messages %}
-
-                    {% for message in messages %}
-
-                    <div class="alert
-            {% if message.tags == 'success' %}
-                alert-success
-            {% else %}
-                alert-danger
-            {% endif %}">
-
+                    <div
+                        class="alert {% if message.tags == 'success' %} alert-success {% else %} alert-danger {% endif %}">
                         {{ message }}
-
                     </div>
 
-                    {% endfor %}
-
-                    {% endif %}
-
-
+                    {% endfor %} {% endif %}
 
                     <!-- LOGIN FORM -->
                     <form method="post">
@@ -76,53 +62,40 @@ Login - Receipt Wallet
 
                         <!-- Email -->
 
-                        <!-- Email -->
-
                         <div class="input-group mb-4">
-
                             <span class="input-group-text auth-icon">
                                 <i class="bi bi-envelope"></i>
                             </span>
 
                             <input type="email" class="form-control py-3" name="username" placeholder="Email Address"
-                                required>
-
+                                required />
                         </div>
-
-
 
                         <!-- Password -->
 
                         <div class="input-group mb-4">
-
                             <span class="input-group-text auth-icon">
                                 <i class="bi bi-lock"></i>
                             </span>
 
                             <input type="password" class="form-control py-3" name="password" placeholder="Password"
-                                required>
-
+                                required />
                         </div>
 
-
                         <div class="text-end mb-4">
-
                             <a href="/forgot-password"
                                 class="text-primary text-decoration-none small fw-semibold">Forgot Password?</a>
                         </div>
 
                         <div class="input-group mb-4">
-                            <button type="submit" class="btn btn-primary btn-lg w-100">Login</button>
+                            <button type="submit" class="btn btn-primary btn-lg w-100">
+                                Login
+                            </button>
                         </div>
-
-
-
                     </form>
-
                 </div>
             </div>
         </div>
     </div>
-
 </section>
 {% endblock %}

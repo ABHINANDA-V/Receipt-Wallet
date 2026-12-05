@@ -30,12 +30,11 @@ Dashboard - Receipt Wallet
 
         <!-- Desktop User Menu -->
         <div>
-            <span class="text-secondary small">Welcome, User</span>
+            <span class="welcome">Welcome, User</span>
             <a href="/" class="btn btn-outline-primary btn-sm">Logout</a>
         </div>
 
 
-    </div>
     </div>
 </nav>
 
@@ -53,7 +52,13 @@ Dashboard - Receipt Wallet
                 aria-labelledby="dashboardSidebarLabel">
                 <!-- Mobile Sidebar Header -->
                 <div class="offcanvas-header d-lg-none">
-                    <h5 class="offcanvas-title" id="dashboardSidebarLabel">Receipt Wallet</h5>
+                    <h5 class="offcanvas-title" id="dashboardSidebarLabel">
+                        <!-- Website logo and Name -->
+                        <a class="navbar-brand fw-bold text-primary d-flex align-items-center" href="/">
+                            <span class="wallet-icon"><i class="bi bi-wallet-fill"></i></span>
+                            <span class="wallet">Receipt</span> <span class="wallet">Wallet</span>
+                        </a>
+                    </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
                         data-bs-target="#dashboardSidebar" aria-label="Close"></button>
                 </div>
@@ -94,7 +99,7 @@ Dashboard - Receipt Wallet
                 </div>
             </div>
         </div>
-    
+
 
         <!--======================= MAIN CONTENT===================== -->
         <main class="col-lg-9 col-xl-10 px-3 px-lg-4 py-4">
@@ -104,4 +109,22 @@ Dashboard - Receipt Wallet
     </div>
 
 </div>
+
+<!-- ================================== DASHBOARD FOOTER ================================-->
+<footer class="dashboard-footer bg-white border-top py-3">
+    <div class="container-fluid px-3 p-lg-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+            <!-- Copyright -->
+
+            <p class="mb-0 footer-para text-center">&copy; 2026 Receipt Wallet. All Rights Reserved.</p>
+
+            <!-- Footer Text -->
+            <p class="mb-0 footer-para text-center">
+                Manage Your Bills. Stay Organized.
+            </p>
+
+        </div>
+    </div>
+
+</footer>
 {% endblock %}
