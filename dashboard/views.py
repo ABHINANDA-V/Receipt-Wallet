@@ -10,4 +10,4 @@ def home(request):
 
 @login_required(login_url="login")
 def dashboard_page(request):
-    return render(request,"dashboard.html")
+    return render(request,'dashboard.html')

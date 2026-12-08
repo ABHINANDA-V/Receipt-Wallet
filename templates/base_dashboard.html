@@ -68,7 +68,7 @@ Dashboard - Receipt Wallet
                     <nav class="nav nav-pills flex-column gap-2">
 
                         <!-- Overview -->
-                        <a href="{% url 'dashboard' %}" class="nav-link active">
+                        <a href="{% url 'dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
                             <i class="bi bi-grid me-2"></i>
 
                             Overview
@@ -80,7 +80,7 @@ Dashboard - Receipt Wallet
                             My Bills</a>
 
                         <!-- Upload Bill -->
-                        <a href="#" class="nav-link">
+                        <a href="{% url 'upload_bill1' %}" class="nav-link {% if request.resolver_match.url_name == 'upload_bill' %}active{% endif %}">
                             <i class="bi bi-cloud-upload me-2"></i>
                             Upload Bill</a>
 
@@ -127,4 +127,8 @@ Dashboard - Receipt Wallet
     </div>
 
 </footer>
+{% endblock %}
+
+<!-- Disable Common Homepage Footer -->
+{% block footer %}
 {% endblock %}

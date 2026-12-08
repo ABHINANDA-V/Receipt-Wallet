@@ -1,0 +1,316 @@
+
+{% extends 'base_dashboard.html' %}
+
+{% block title %}Upload Bill - Receipt Wallet{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="container-fluid">
+
+    <!-- Page Heading -->
+    <div class="mb-4">
+        <h3 class="fw-bold">Upload Bill</h3>
+        <p class="text-muted mb-0">
+            Save your purchase bills and warranty documents securely.
+        </p>
+    </div>
+
+    <!-- Success and Error Messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="row g-4">
+
+        <!-- Upload Form -->
+        <div class="col-12 col-lg-7">
+
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-3 p-md-4">
+
+                    <h5 class="fw-semibold mb-4">
+                        <i class="bi bi-receipt me-2 text-primary"></i>
+                        Bill Information
+                    </h5>
+
+                    <form method="POST" enctype="multipart/form-data">
+
+                        {% csrf_token %}
+
+                        <!-- Product Name -->
+                        <div class="mb-3">
+                            <label class="form-label fw-medium">
+                                Product Name <span class="text-danger">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                name="product_name"
+                                class="form-control"
+                                placeholder="e.g. Samsung Washing Machine"
+                                required
+                            >
+                        </div>
+
+                        <!-- Store Name -->
+                        <div class="mb-3">
+                            <label class="form-label fw-medium">
+                                Store Name
+                            </label>
+                            <input
+                                type="text"
+                                name="store_name"
+                                class="form-control"
+                                placeholder="e.g. Reliance Digital"
+                            >
+                        </div>
+
+                        <!-- Purchase Date and Amount -->
+                        <div class="row">
+
+                            <div class="col-12 col-md-6 mb-3">
+                                <label class="form-label fw-medium">
+                                    Purchase Date <span class="text-danger">*</span>
+                                </label>
+                                <input
+                                    type="date"
+                                    name="purchase_date"
+                                    class="form-control"
+                                    required
+                                >
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-3">
+                                <label class="form-label fw-medium">
+                                    Bill Amount (₹) <span class="text-danger">*</span>
+                                </label>
+                                <input
+                                    type="number"
+                                    name="amount"
+                                    class="form-control"
+                                    placeholder="e.g. 25000"
+                                    min="0.01"
+                                    step="0.01"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+
+                        <hr class="my-4">
+
+                        <!-- Bill Upload -->
+                        <div class="mb-3">
+                            <label class="form-label fw-medium">
+                                Upload Bill <span class="text-danger">*</span>
+                            </label>
+                            <input
+                                type="file"
+                                name="bill_file"
+                                id="billFile"
+                                class="form-control"
+                                accept="image/*,.pdf"
+                                required
+                            >
+                            <small class="text-muted">
+                                Upload your bill as an image or PDF.
+                            </small>
+                        </div>
+
+                        <!-- Warranty Upload -->
+                        <div class="mb-4">
+                            <label class="form-label fw-medium">
+                                Upload Warranty Document
+                                <span class="text-muted">(Optional)</span>
+                            </label>
+                            <input
+                                type="file"
+                                name="warranty_file"
+                                id="warrantyFile"
+                                class="form-control"
+                                accept="image/*,.pdf"
+                            >
+                            <small class="text-muted">
+                                You can upload the warranty document if available.
+                            </small>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex flex-column flex-sm-row gap-2">
+                            <button type="submit" class="btn btn-primary px-4">
+                                <i class="bi bi-cloud-upload me-2"></i>
+                                Save Bill
+                            </button>
+
+                            <a href="{% url 'dashboard' %}"
+                               class="btn btn-outline-secondary px-4">
+                                Cancel
+                            </a>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- File Preview Section -->
+        <div class="col-12 col-lg-5">
+
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-3 p-md-4">
+
+                    <h5 class="fw-semibold mb-4">
+                        <i class="bi bi-eye me-2 text-primary"></i>
+                        Document Preview
+                    </h5>
+
+                    <!-- Bill Preview -->
+                    <div class="mb-4">
+
+                        <h6 class="fw-semibold">Bill Preview</h6>
+
+                        <div id="billEmpty"
+                             class="border rounded-3 bg-light p-4 text-center text-muted">
+                            <i class="bi bi-file-earmark-arrow-up fs-1"></i>
+                            <p class="mb-0 mt-2">Your bill preview will appear here.</p>
+                        </div>
+
+                        <img id="billImage"
+                             class="img-fluid rounded-3 border w-100 d-none"
+                             style="max-height: 300px; object-fit: contain;"
+                             alt="Bill preview">
+
+                        <div id="billPdfContainer" class="d-none">
+                            <iframe id="billPdf"
+                                    class="w-100 border rounded-3"
+                                    style="height: 300px;"
+                                    title="Bill PDF preview">
+                            </iframe>
+                        </div>
+
+                        <p id="billFileName"
+                           class="small text-muted mt-2 mb-0"></p>
+
+                    </div>
+
+                    <hr>
+
+                    <!-- Warranty Preview -->
+                    <div>
+
+                        <h6 class="fw-semibold">Warranty Preview</h6>
+
+                        <div id="warrantyEmpty"
+                             class="border rounded-3 bg-light p-4 text-center text-muted">
+                            <i class="bi bi-file-earmark-text fs-1"></i>
+                            <p class="mb-0 mt-2">
+                                No warranty document selected.
+                            </p>
+                        </div>
+
+                        <img id="warrantyImage"
+                             class="img-fluid rounded-3 border w-100 d-none"
+                             style="max-height: 300px; object-fit: contain;"
+                             alt="Warranty preview">
+
+                        <div id="warrantyPdfContainer" class="d-none">
+                            <iframe id="warrantyPdf"
+                                    class="w-100 border rounded-3"
+                                    style="height: 300px;"
+                                    title="Warranty PDF preview">
+                            </iframe>
+                        </div>
+
+                        <p id="warrantyFileName"
+                           class="small text-muted mt-2 mb-0"></p>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- JavaScript for File Preview -->
+<script>
+
+    function showPreview(inputId, imageId, pdfContainerId, pdfId,
+                         emptyId, fileNameId) {
+
+        const fileInput = document.getElementById(inputId);
+        const imagePreview = document.getElementById(imageId);
+        const pdfContainer = document.getElementById(pdfContainerId);
+        const pdfPreview = document.getElementById(pdfId);
+        const emptyPreview = document.getElementById(emptyId);
+        const fileName = document.getElementById(fileNameId);
+
+        fileInput.addEventListener("change", function () {
+
+            const file = this.files[0];
+
+            imagePreview.classList.add("d-none");
+            pdfContainer.classList.add("d-none");
+            emptyPreview.classList.add("d-none");
+            fileName.textContent = "";
+
+            if (!file) {
+                emptyPreview.classList.remove("d-none");
+                return;
+            }
+
+            const fileURL = URL.createObjectURL(file);
+
+            fileName.textContent = "Selected file: " + file.name;
+
+            if (file.type === "application/pdf") {
+
+                pdfPreview.src = fileURL;
+                pdfContainer.classList.remove("d-none");
+
+            } else if (file.type.startsWith("image/")) {
+
+                imagePreview.src = fileURL;
+                imagePreview.classList.remove("d-none");
+
+            } else {
+
+                emptyPreview.classList.remove("d-none");
+                fileName.textContent = "Please select an image or PDF file.";
+
+            }
+
+        });
+
+    }
+
+    showPreview(
+        "billFile",
+        "billImage",
+        "billPdfContainer",
+        "billPdf",
+        "billEmpty",
+        "billFileName"
+    );
+
+    showPreview(
+        "warrantyFile",
+        "warrantyImage",
+        "warrantyPdfContainer",
+        "warrantyPdf",
+        "warrantyEmpty",
+        "warrantyFileName"
+    );
+
+</script>
+
+{% endblock %}
