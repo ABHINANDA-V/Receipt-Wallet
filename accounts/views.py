@@ -11,6 +11,7 @@ from .forms import ReceiptUserCreationForm
 # Registration
 # =========================
 
+
 def register_page(request):
 
     if request.method == "POST":

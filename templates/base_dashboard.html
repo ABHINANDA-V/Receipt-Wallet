@@ -75,12 +75,12 @@ Dashboard - Receipt Wallet
                         </a>
 
                         <!-- My Bills -->
-                        <a href="#" class="nav-link">
+                        <a href="{% url 'my_bills' %}" class="nav-link">
                             <i class="bi bi-receipt me-2"></i>
                             My Bills</a>
 
                         <!-- Upload Bill -->
-                        <a href="{% url 'upload_bill1' %}" class="nav-link {% if request.resolver_match.url_name == 'upload_bill' %}active{% endif %}">
+                        <a href="{% url 'upload_bill' %}" class="nav-link {% if request.resolver_match.url_name == 'upload_bill' %}active{% endif %}">
                             <i class="bi bi-cloud-upload me-2"></i>
                             Upload Bill</a>
 

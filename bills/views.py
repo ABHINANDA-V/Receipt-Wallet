@@ -50,5 +50,21 @@ def upload_bill_page(request):
     )
 
 
-def uploadBill_page(request):
-    return render(request,'upload_bill1.html')
+# def uploadBill_page(request):
+#     return render(request,'upload_bill1.html')
+
+
+# def my_bills(request):
+#     return render(request,'my_bills.html')
+
+
+
+@login_required(login_url='login')
+def my_bills(request):
+
+    bills = Bill.objects.filter(user=request.user).order_by('-created_at')
+
+    return render(request, 'my_bills.html', {
+        'bills': bills
+    })
+
