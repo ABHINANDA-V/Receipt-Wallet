@@ -1,0 +1,255 @@
+
+{% extends 'base_dashboard.html' %}
+
+{% block title %}OCR Review - Receipt Wallet{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="container-fluid">
+
+    <h3 class="fw-bold mb-1">Review Bill Details</h3>
+
+    <p class="text-muted mb-4">
+        Verify the extracted bill information.
+    </p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="alert alert-success">
+        <i class="bi bi-check-circle-fill me-2"></i>
+        Bill processed successfully! Please verify the details.
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4">
+
+        <div class="card-body p-3 p-md-4">
+
+            <div class="row g-4">
+
+                <!-- BILL PREVIEW -->
+
+                <div class="col-12 col-lg-5">
+
+                    <h5 class="fw-bold mb-3">Uploaded Bill</h5>
+
+                    <div class="ocr-document-box">
+
+                        {% if bill.bill_file.url|lower|slice:"-4:" == ".pdf" %}
+
+                            <iframe
+                                src="{{ bill.bill_file.url }}"
+                                title="Bill Preview">
+                            </iframe>
+
+                        {% else %}
+
+                            <img
+                                src="{{ bill.bill_file.url }}"
+                                alt="Bill Image">
+
+                        {% endif %}
+
+                    </div>
+
+                    <a href="{{ bill.bill_file.url }}"
+                       target="_blank"
+                       class="btn btn-outline-primary w-100 mt-3">
+
+                        <i class="bi bi-eye me-2"></i>
+                        View Original Bill
+
+                    </a>
+
+                </div>
+
+
+                <!-- BILL DETAILS -->
+
+                <div class="col-12 col-lg-7">
+
+                    <h5 class="fw-bold mb-3">
+                        Extracted Information
+                    </h5>
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <div class="ocr-field">
+                            <label>Product Name *</label>
+                            <input type="text"
+                                   name="product_name"
+                                   value="{{ bill.product_name }}"
+                                   class="form-control review-input"
+                                   required readonly>
+                        </div>
+
+                        <div class="ocr-field">
+                            <label>Invoice Number</label>
+                            <input type="text"
+                                   name="invoice_number"
+                                   value="{{ bill.invoice_number }}"
+                                   class="form-control review-input"
+                                   readonly>
+                        </div>
+
+                        <div class="ocr-field">
+                            <label>Store Name</label>
+                            <input type="text"
+                                   name="store_name"
+                                   value="{{ bill.store_name }}"
+                                   class="form-control review-input"
+                                   readonly>
+                        </div>
+
+                        <div class="ocr-field">
+                            <label>Category *</label>
+
+                            <select name="category"
+                                    id="categorySelect"
+                                    class="form-select review-input"
+                                    disabled>
+
+                                {% for value, label in categories %}
+
+                                    <option value="{{ value }}"
+                                        {% if bill.category == value %}selected{% endif %}>
+                                        {{ label }}
+                                    </option>
+
+                                {% endfor %}
+
+                            </select>
+                            <input type="hidden"
+       name="category"
+       value="{{ bill.category }}"
+       id="categoryHidden">
+
+                        </div>
+
+                        <div class="ocr-field">
+                            <label>Purchase Date *</label>
+                            <input type="date"
+                                   name="purchase_date"
+                                   value="{{ bill.purchase_date|date:'Y-m-d' }}"
+                                   class="form-control review-input"
+                                   required readonly>
+                        </div>
+
+                        <div class="ocr-field">
+                            <label>Amount (₹) *</label>
+                            <input type="number"
+                                   name="amount"
+                                   value="{{ bill.amount }}"
+                                   class="form-control review-input"
+                                   min="0.01"
+                                   step="0.01"
+                                   required readonly>
+                        </div>
+
+                        <div class="ocr-field">
+                            <label>Warranty Expiry</label>
+                            <input type="date"
+                                   name="warranty_expiry_date"
+                                   value="{{ bill.warranty_expiry_date|date:'Y-m-d' }}"
+                                   class="form-control review-input"
+                                   readonly>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <!-- RAW OCR TEXT -->
+
+                        <details>
+
+                            <summary class="fw-semibold text-primary">
+                                <i class="bi bi-file-text me-2"></i>
+                                View OCR Extracted Text
+                            </summary>
+
+                            <div class="bg-light rounded-3 p-3 mt-3 ocr-text-box">
+
+                                {% if bill.ocr_text %}
+
+                                    <pre>{{ bill.ocr_text }}</pre>
+
+                                {% else %}
+
+                                    <p>No OCR text available.</p>
+
+                                {% endif %}
+
+                            </div>
+
+                        </details>
+
+                        <div class="alert alert-warning mt-4">
+                            <i class="bi bi-exclamation-circle me-2"></i>
+                            Please verify and confirm the details.
+                        </div>
+
+                        <div class="d-flex flex-column flex-sm-row gap-2">
+
+                            <button type="button"
+                                    id="editButton"
+                                    class="btn btn-outline-secondary flex-fill"
+                                    onclick="enableEditing()">
+
+                                <i class="bi bi-pencil me-2"></i>
+                                Edit
+
+                            </button>
+
+                            <button type="submit"
+                                    class="btn btn-primary flex-fill">
+
+                                <i class="bi bi-check-circle me-2"></i>
+                                Confirm & Save
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function enableEditing() {
+
+    document.querySelectorAll('.review-input').forEach(
+        function(field) {
+
+            field.removeAttribute('readonly');
+            field.removeAttribute('disabled');
+
+        }
+    );
+
+    document.getElementById('editButton').disabled = true;
+
+    document.getElementById('editButton').innerHTML =
+        'Editing Enabled';
+        document.getElementById('categoryHidden').disabled = true;
+
+}
+
+</script>
+
+{% endblock %}

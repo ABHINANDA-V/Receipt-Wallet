@@ -379,3 +379,134 @@ footer
 
 }
 
+
+
+
+
+/* ================= UPLOAD BILL PAGE ================= */
+
+.upload-page .card {
+    border-radius: 12px;
+}
+
+.upload-page .form-control,
+.upload-page .form-select {
+    min-height: 42px;
+    border-radius: 7px;
+}
+
+.upload-page .form-control:focus,
+.upload-page .form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.15);
+}
+
+.upload-box {
+    min-height: 115px;
+    border: 1px solid #d5e0ef;
+    border-radius: 8px;
+    background-color: #f1f6fd;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.upload-box:hover {
+    border-color: #0d6efd;
+    background-color: #e8f1ff;
+}
+
+.upload-page button {
+    border-radius: 7px;
+}
+
+@media (max-width: 767px) {
+
+    .upload-page .card-body {
+        padding: 15px !important;
+    }
+
+    .upload-box {
+        min-height: 105px;
+    }
+
+}
+
+
+/* ================= OCR REVIEW PAGE ================= */
+
+.ocr-review-page .ocr-document-box {
+    min-height: 350px;
+    height: 430px;
+    padding: 12px;
+    background: #f8f9fc;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.ocr-document-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.ocr-document-box iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 6px;
+}
+
+.ocr-field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.ocr-field label {
+    width: 155px;
+    flex-shrink: 0;
+    font-weight: 600;
+    color: #253858;
+}
+
+.ocr-field .form-control,
+.ocr-field .form-select {
+    min-width: 0;
+    border-radius: 6px;
+}
+
+.ocr-field .form-control[readonly],
+.ocr-field .form-select:disabled {
+    background-color: #f8f9fa;
+    color: #253858;
+    opacity: 1;
+}
+
+@media(max-width: 575px) {
+
+    .ocr-field {
+        display: block;
+    }
+
+    .ocr-field label {
+        display: block;
+        width: 100%;
+        margin-bottom: 6px;
+    }
+
+    .ocr-review-page .ocr-document-box {
+        height: 320px;
+    }
+
+}
+

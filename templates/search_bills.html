@@ -1,0 +1,167 @@
+
+{% extends 'base_dashboard.html' %}
+
+{% block title %}Search Bills - Receipt Wallet{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="container-fluid">
+
+    <h3 class="fw-bold mb-1">Search Bills</h3>
+
+    <p class="text-muted mb-4">
+        Find your purchase bills easily.
+    </p>
+
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
+
+        <div class="card-body">
+
+            <form method="GET">
+
+                <div class="row g-3">
+
+                    <div class="col-12 col-lg-4">
+
+                        <label class="form-label">Product Name</label>
+
+                        <input type="text"
+                               name="q"
+                               value="{{ keyword }}"
+                               class="form-control"
+                               placeholder="Search product or invoice...">
+
+                    </div>
+
+
+                    <div class="col-12 col-lg-3">
+
+                        <label class="form-label">Category</label>
+
+                        <select name="category" class="form-select">
+
+                            <option value="">All Categories</option>
+
+                            {% for value, label in categories %}
+
+                                <option value="{{ value }}"
+                                    {% if selected_category == value %}selected{% endif %}>
+                                    {{ label }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-6 col-lg-2">
+
+                        <label class="form-label">From Date</label>
+
+                        <input type="date"
+                               name="start_date"
+                               value="{{ start_date }}"
+                               class="form-control">
+
+                    </div>
+
+
+                    <div class="col-6 col-lg-2">
+
+                        <label class="form-label">To Date</label>
+
+                        <input type="date"
+                               name="end_date"
+                               value="{{ end_date }}"
+                               class="form-control">
+
+                    </div>
+
+
+                    <div class="col-12 col-lg-1 d-flex align-items-end">
+
+                        <button class="btn btn-primary w-100">
+                            <i class="bi bi-search"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <div class="card border-0 shadow-sm rounded-4">
+
+        <div class="card-body">
+
+            <h5 class="fw-bold mb-3">
+                Search Results ({{ bills|length }})
+            </h5>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for bill in bills %}
+
+                        <tr>
+
+                            <td>{{ bill.product_name }}</td>
+
+                            <td>{{ bill.get_category_display }}</td>
+
+                            <td>{{ bill.purchase_date|date:"d-m-Y" }}</td>
+
+                            <td>₹ {{ bill.amount }}</td>
+
+                            <td>
+                                <a href="{% url 'bill_details' bill.pk %}"
+                                   class="btn btn-sm btn-outline-primary">
+                                    View
+                                </a>
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-4">
+                                No matching bills found.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,134 +1,154 @@
+
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}
-Dashboard - Receipt Wallet
-{% endblock %}
+{% block title %}Dashboard - Receipt Wallet{% endblock %}
 
-
-<!-- ===============DASHBOARD NAVBAR======================== -->
 {% block navbar %}
-<!-- Navigation Bar -->
-<nav class="navbar navbar-expand-lg bg-white  sticky-top">
 
-    <div class="container">
+<nav class="navbar navbar-expand-lg bg-white sticky-top">
+    <div class="container-fluid px-3 px-lg-4">
 
-        <!-- Website logo and Name -->
-        <a class="navbar-brand fw-bold text-primary d-flex align-items-center" href="/">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="/">
             <span class="wallet-icon"><i class="bi bi-wallet-fill"></i></span>
-            <span class="receipt">Receipt</span> <span class="wallet">Wallet</span>
+            <span class="receipt">Receipt</span>
+            <span class="wallet">Wallet</span>
         </a>
 
-        <!-- Mobile Sidebar Button -->
-
-        <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="offcanvas"
-            data-bs-target="#dashboardSidebar" aria-controls="dashboardSidebar" aria-label="Open sidebar">
+        <button class="navbar-toggler d-lg-none"
+                type="button"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#dashboardSidebar">
             <span class="navbar-toggler-icon"></span>
-
         </button>
 
+        <div class="d-flex align-items-center gap-3">
+            <span class="welcome">
+                Welcome, {{ request.user.first_name|default:request.user.username }}!
+            </span>
 
-        <!-- Desktop User Menu -->
-        <div>
-            <span class="welcome">Welcome, User</span>
-            <a href="/" class="btn btn-outline-primary btn-sm">Logout</a>
+            <a href="{% url 'logout' %}"
+               class="btn btn-outline-primary btn-sm">
+                Logout
+            </a>
         </div>
-
 
     </div>
 </nav>
 
 {% endblock %}
 
-<!-- ======================= Dashboard Layout====================== -->
 
 {% block content %}
+
 <div class="container-fluid dashboard-wrapper">
     <div class="row">
-        <!-- ====================SIDEBAR======================== -->
+
+        <!-- SIDEBAR -->
+
         <div class="col-lg-3 col-xl-2 p-0 sidebar">
 
-            <div class="offcanvas-lg offcanvas-start dashboard-sidebar" tabindex="-1" id="dashboardSidebar"
-                aria-labelledby="dashboardSidebarLabel">
-                <!-- Mobile Sidebar Header -->
+            <div class="offcanvas-lg offcanvas-start dashboard-sidebar"
+                 tabindex="-1"
+                 id="dashboardSidebar">
+
                 <div class="offcanvas-header d-lg-none">
-                    <h5 class="offcanvas-title" id="dashboardSidebarLabel">
-                        <!-- Website logo and Name -->
-                        <a class="navbar-brand fw-bold text-primary d-flex align-items-center" href="/">
-                            <span class="wallet-icon"><i class="bi bi-wallet-fill"></i></span>
-                            <span class="wallet">Receipt</span> <span class="wallet">Wallet</span>
-                        </a>
+
+                    <h5 class="offcanvas-title">
+                        Receipt Wallet
                     </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
-                        data-bs-target="#dashboardSidebar" aria-label="Close"></button>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="offcanvas">
+                    </button>
+
                 </div>
 
-                <!-- Sidebar Content -->
-                <div class="offcanvas-body p-3 p-lg-3">
+                <div class="offcanvas-body p-3">
+
                     <nav class="nav nav-pills flex-column gap-2">
 
-                        <!-- Overview -->
-                        <a href="{% url 'dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                        <a href="{% url 'dashboard' %}"
+                           class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
                             <i class="bi bi-grid me-2"></i>
-
-                            Overview
+                            Dashboard
                         </a>
 
-                        <!-- My Bills -->
-                        <a href="{% url 'my_bills' %}" class="nav-link">
-                            <i class="bi bi-receipt me-2"></i>
-                            My Bills</a>
-
-                        <!-- Upload Bill -->
-                        <a href="{% url 'upload_bill' %}" class="nav-link {% if request.resolver_match.url_name == 'upload_bill' %}active{% endif %}">
+                        <a href="{% url 'upload_bill' %}"
+                           class="nav-link {% if request.resolver_match.url_name == 'upload_bill' %}active{% endif %}">
                             <i class="bi bi-cloud-upload me-2"></i>
-                            Upload Bill</a>
+                            Upload Bill
+                        </a>
 
-                        <!-- Warranty Tracker -->
-                        <a href="#" class="nav-link">
+                        <a href="{% url 'my_bills' %}"
+                           class="nav-link {% if request.resolver_match.url_name == 'my_bills' %}active{% endif %}">
+                            <i class="bi bi-receipt me-2"></i>
+                            Search / My Bills
+                        </a>
+
+                        <a href="{% url 'warranty_tracker' %}"
+                           class="nav-link {% if request.resolver_match.url_name == 'warranty_tracker' %}active{% endif %}">
                             <i class="bi bi-shield-check me-2"></i>
+                            Warranty Tracker
+                        </a>
 
-                            Warranty Tracker</a>
-
-                        <!-- Settings -->
                         <a href="#" class="nav-link">
                             <i class="bi bi-gear me-2"></i>
-                            Settings</a>
+                            Settings
+                        </a>
+
+                        <a href="{% url 'logout' %}" class="nav-link">
+                            <i class="bi bi-box-arrow-right me-2"></i>
+                            Logout
+                        </a>
 
                     </nav>
+
                 </div>
+
             </div>
+
         </div>
 
 
-        <!--======================= MAIN CONTENT===================== -->
+        <!-- MAIN CONTENT -->
+
         <main class="col-lg-9 col-xl-10 px-3 px-lg-4 py-4">
+
             {% block dashboard_content %}
             {% endblock %}
-        </main>
-    </div>
 
+        </main>
+
+    </div>
 </div>
 
-<!-- ================================== DASHBOARD FOOTER ================================-->
+
+<!-- FOOTER -->
+
 <footer class="dashboard-footer bg-white border-top py-3">
-    <div class="container-fluid px-3 p-lg-4">
+
+    <div class="container-fluid px-3 px-lg-4">
+
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
-            <!-- Copyright -->
 
-            <p class="mb-0 footer-para text-center">&copy; 2026 Receipt Wallet. All Rights Reserved.</p>
+            <p class="mb-0 footer-para text-center">
+                &copy; 2026 Receipt Wallet. All Rights Reserved.
+            </p>
 
-            <!-- Footer Text -->
             <p class="mb-0 footer-para text-center">
                 Manage Your Bills. Stay Organized.
             </p>
 
         </div>
+
     </div>
 
 </footer>
+
 {% endblock %}
 
-<!-- Disable Common Homepage Footer -->
+
 {% block footer %}
 {% endblock %}

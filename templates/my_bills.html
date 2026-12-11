@@ -7,14 +7,11 @@
 
 <div class="container-fluid">
 
-    <!-- Page Heading -->
-    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center mb-4 gap-3">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
 
         <div>
-            <h3 class="fw-bold mb-1">My Bills</h3>
-            <p class="text-muted mb-0">
-                View and manage all your saved bills and warranties.
-            </p>
+            <h3 class="fw-bold">My Bills</h3>
+            <p class="text-muted mb-0">View all your saved purchase bills.</p>
         </div>
 
         <a href="{% url 'upload_bill' %}" class="btn btn-primary">
@@ -25,126 +22,101 @@
     </div>
 
 
-    <!-- Bill List -->
-    <div class="row g-3">
+    <div class="card border-0 shadow-sm rounded-4">
 
-        {% for bill in bills %}
+        <div class="card-body">
 
-            <div class="col-12 col-md-6 col-xl-4">
+            <div class="table-responsive">
 
-                <div class="card border-0 shadow-sm rounded-4 h-100">
+                <table class="table table-hover align-middle">
 
-                    <div class="card-body p-3 p-md-4">
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Purchase Date</th>
+                            <th>Amount</th>
+                            <th>Warranty</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
 
-                        <!-- Product Name -->
-                        <div class="d-flex align-items-start gap-3 mb-3">
+                    <tbody>
 
-                            <div class="bg-primary bg-opacity-10 text-primary rounded-3 p-3">
-                                <i class="bi bi-receipt fs-4"></i>
-                            </div>
+                        {% for bill in bills %}
 
-                            <div class="flex-grow-1">
-                                <h5 class="fw-bold mb-1">
-                                    {{ bill.product_name }}
-                                </h5>
+                        <tr>
 
-                                <small class="text-muted">
-                                    {{ bill.store_name|default:"Store not provided" }}
-                                </small>
-                            </div>
+                            <td>{{ forloop.counter }}</td>
 
-                        </div>
+                            <td class="fw-semibold">
+                                {{ bill.product_name }}
+                            </td>
 
-                        <hr>
+                            <td>{{ bill.get_category_display }}</td>
 
-                        <!-- Purchase Date -->
-                        <div class="d-flex justify-content-between mb-2">
-                            <span class="text-muted">Purchase Date</span>
-                            <span class="fw-medium">
-                                {{ bill.purchase_date|date:"d M Y" }}
-                            </span>
-                        </div>
+                            <td>{{ bill.purchase_date|date:"d-m-Y" }}</td>
 
-                        <!-- Amount -->
-                        <div class="d-flex justify-content-between mb-3">
-                            <span class="text-muted">Amount</span>
-                            <span class="fw-bold text-primary">
-                                ₹ {{ bill.amount }}
-                            </span>
-                        </div>
+                            <td>₹ {{ bill.amount|floatformat:2 }}</td>
 
-                        <hr>
+                            <td>
 
-                        <!-- Documents -->
-                        <div class="d-flex flex-wrap gap-2">
+                                {% if bill.warranty_expiry_date %}
 
-                            <a href="{{ bill.bill_file.url }}"
-                               target="_blank"
-                               class="btn btn-outline-primary btn-sm">
+                                    <span class="badge bg-success">
+                                        Available
+                                    </span>
 
-                                <i class="bi bi-file-earmark-text me-1"></i>
-                                View Bill
+                                {% else %}
 
-                            </a>
+                                    <span class="badge bg-secondary">
+                                        Not Available
+                                    </span>
 
-                            {% if bill.warranty_file %}
+                                {% endif %}
 
-                                <a href="{{ bill.warranty_file.url }}"
-                                   target="_blank"
-                                   class="btn btn-outline-success btn-sm">
+                            </td>
 
-                                    <i class="bi bi-shield-check me-1"></i>
-                                    View Warranty
+                            <td>
+
+                                <a href="{% url 'bill_details' bill.pk %}"
+                                   class="btn btn-sm btn-outline-primary">
+
+                                    View
 
                                 </a>
 
-                            {% else %}
+                            </td>
 
-                                <span class="badge bg-light text-muted border d-flex align-items-center">
-                                    No Warranty
-                                </span>
+                        </tr>
 
-                            {% endif %}
+                        {% empty %}
 
-                        </div>
+                        <tr>
+                            <td colspan="7" class="text-center py-5">
 
-                    </div>
+                                <i class="bi bi-receipt display-4 text-secondary"></i>
 
-                </div>
+                                <h5 class="mt-3">No Bills Found</h5>
 
-            </div>
+                                <a href="{% url 'upload_bill' %}"
+                                   class="btn btn-primary mt-2">
+                                    Upload Your First Bill
+                                </a>
 
-        {% empty %}
+                            </td>
+                        </tr>
 
-            <!-- Empty State -->
-            <div class="col-12">
+                        {% endfor %}
 
-                <div class="card border-0 shadow-sm rounded-4">
+                    </tbody>
 
-                    <div class="card-body text-center py-5">
-
-                        <i class="bi bi-receipt-cutoff display-3 text-secondary"></i>
-
-                        <h5 class="fw-bold mt-3">
-                            No Bills Uploaded Yet
-                        </h5>
-
-                        <p class="text-muted">
-                            Start saving your purchase bills digitally.
-                        </p>
-
-                        <a href="{% url 'upload_bill' %}" class="btn btn-primary mt-2">
-                            <i class="bi bi-cloud-upload me-2"></i>
-                            Upload Your First Bill
-                        </a>
-
-                    </div>
-
-                </div>
+                </table>
 
             </div>
 
-        {% endfor %}
+        </div>
 
     </div>
 
