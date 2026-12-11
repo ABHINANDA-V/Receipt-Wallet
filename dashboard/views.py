@@ -8,6 +8,9 @@ from datetime import timedelta
 from bills.models import Bill
 
 
+def home(request):
+    return render(request,'home.html')
+
 @login_required(login_url='login')
 def dashboard_page(request):
 

@@ -214,6 +214,7 @@ def upload_bill_page(request):
         warranty_expiry_date = request.POST.get(
             'warranty_expiry_date'
         )
+        category = request.POST.get('category', 'other')
 
         if not bill_file or not product_name or not purchase_date or not amount:
 
@@ -234,7 +235,8 @@ def upload_bill_page(request):
                     parse_date(warranty_expiry_date)
                     if warranty_expiry_date else None
                 ),
-                is_confirmed=False
+                is_confirmed=False,
+                category=category,
             )
 
             try:
