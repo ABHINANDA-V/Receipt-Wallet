@@ -59,6 +59,12 @@ class Bill(models.Model):
         null=True
     )
 
+    # Warranty Email Reminder Status
+
+    seven_day_reminder_sent = models.BooleanField(default=False)
+
+    expiry_day_reminder_sent = models.BooleanField(default=False)
+
     ocr_text = models.TextField(blank=True)
 
     is_confirmed = models.BooleanField(default=True)

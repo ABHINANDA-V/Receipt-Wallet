@@ -2,41 +2,25 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
-from datetime import date
 from django.utils.dateparse import parse_date
-from datetime import date, timedelta
-
+from datetime import date, timedelta,datetime
+from decimal import Decimal, InvalidOperation
+import os
+from django.http import FileResponse, Http404
 import pymupdf as fitz
-
-from .models import Bill
-
 from django.contrib.auth.models import User
-
-from django.shortcuts import (
-    render, redirect, get_object_or_404
-)
-
-from django.contrib import messages
 from django.db.models import Q, Sum, Count
 from django.utils import timezone
-from django.contrib.auth.decorators import login_required
 from django.contrib.auth import update_session_auth_hash
 from django.contrib.auth.forms import PasswordChangeForm
-
-from datetime import timedelta
-from decimal import Decimal, InvalidOperation
-
 from .models import Bill, ActivityLog
 
-
-# ================= OCR FUNCTION =================
+from datetime import timedelta
+from django.core.mail import send_mail
+from django.utils import timezone
 
 import re
-
-
-from datetime import datetime
-
-
+# ================= OCR FUNCTION =================
 def read_bill_text(file_path):
 
     document = fitz.open(file_path)
@@ -284,10 +268,6 @@ def upload_bill_page(request):
 
 # ================= OCR REVIEW =================
 
-
-# ================= OCR REVIEW =================
-
-
 @login_required(login_url='login')
 def ocr_review(request, pk):
 
@@ -370,6 +350,85 @@ def ocr_review(request, pk):
         bill.is_confirmed = True
 
         bill.save()
+
+                # Send immediate warranty email for upcoming expiry
+        today = timezone.localdate()
+
+        if (
+            bill.warranty_expiry_date
+            and today <= bill.warranty_expiry_date <= today + timedelta(days=7)
+        ):
+
+            recipient_email = (request.user.email or '').strip()
+
+            if recipient_email:
+
+                days_left = (bill.warranty_expiry_date - today).days
+
+                if days_left == 0:
+                    subject = 'Receipt Wallet - Warranty Expires Today'
+                    reminder_message = 'Your product warranty expires today.'
+
+                else:
+                    subject = 'Receipt Wallet - Upcoming Warranty Expiry'
+                    reminder_message = (
+                        f'Your product warranty will expire in {days_left} day(s).'
+                    )
+
+                email_message = f"""
+Hello {request.user.first_name or request.user.username},
+
+{reminder_message}
+
+Product Name: {bill.product_name}
+Store Name: {bill.store_name or 'Not provided'}
+Warranty Expiry Date: {bill.warranty_expiry_date.strftime('%d-%m-%Y')}
+
+Please make sure to use your warranty before it expires.
+
+Regards,
+Receipt Wallet Team
+"""
+
+                try:
+                    send_mail(
+                        subject,
+                        email_message,
+                        None,
+                        [recipient_email],
+                        fail_silently=False,
+                    )
+
+                    if days_left == 0:
+                        bill.expiry_day_reminder_sent = True
+
+                    elif days_left == 7:
+                        bill.seven_day_reminder_sent = True
+
+                    if days_left in [0, 7]:
+                        bill.save(update_fields=[
+                            'expiry_day_reminder_sent',
+                            'seven_day_reminder_sent'
+                        ])
+
+                    messages.success(
+                        request,
+                        'Warranty email notification sent successfully!'
+                    )
+
+                except Exception as error:
+                    print('WARRANTY EMAIL ERROR:', error)
+
+                    messages.warning(
+                        request,
+                        'Bill confirmed, but warranty email could not be sent.'
+                    )
+
+            else:
+                messages.warning(
+                    request,
+                    'Bill confirmed, but your account has no email address.'
+                )
 
         ActivityLog.objects.create(
             user=request.user,
@@ -487,6 +546,48 @@ def bill_details(request, pk):
             'bill': bill,
             'warranty_years': warranty_years
         }
+    )
+
+
+# ================= DOWNLOAD BILL =================
+
+@login_required(login_url='login')
+def download_bill(request, pk):
+
+    bill = get_object_or_404(
+        Bill,
+        pk=pk,
+        user=request.user
+    )
+
+    if not bill.bill_file:
+        raise Http404("Bill file not found")
+
+    return FileResponse(
+        bill.bill_file.open('rb'),
+        as_attachment=True,
+        filename=os.path.basename(bill.bill_file.name)
+    )
+
+
+# ================= DOWNLOAD WARRANTY =================
+
+@login_required(login_url='login')
+def download_warranty(request, pk):
+
+    bill = get_object_or_404(
+        Bill,
+        pk=pk,
+        user=request.user
+    )
+
+    if not bill.warranty_file:
+        raise Http404("Warranty file not found")
+
+    return FileResponse(
+        bill.warranty_file.open('rb'),
+        as_attachment=True,
+        filename=os.path.basename(bill.warranty_file.name)
     )
 
 
@@ -670,3 +771,105 @@ def recent_history(request):
             'activities': activities
         }
     )
+
+
+
+# ================= EDIT BILL =================
+
+@login_required(login_url='login')
+def edit_bill(request, pk):
+
+    bill = get_object_or_404(
+        Bill,
+        pk=pk,
+        user=request.user
+    )
+
+    if request.method == 'POST':
+
+        product_name = request.POST.get('product_name', '').strip()
+        invoice_number = request.POST.get('invoice_number', '').strip()
+        store_name = request.POST.get('store_name', '').strip()
+        category = request.POST.get('category')
+        purchase_date = parse_date(request.POST.get('purchase_date', ''))
+        warranty_expiry_date = parse_date(
+            request.POST.get('warranty_expiry_date', '')
+        )
+
+        try:
+            amount = Decimal(request.POST.get('amount', ''))
+        except (InvalidOperation, TypeError):
+            amount = None
+
+        # Validate required fields
+        if not product_name or not purchase_date or amount is None or amount <= 0:
+            messages.error(request, 'Please enter valid bill details.')
+            return redirect('edit_bill', pk=bill.pk)
+
+        if category not in dict(Bill.CATEGORY_CHOICES):
+            messages.error(request, 'Please select a valid category.')
+            return redirect('edit_bill', pk=bill.pk)
+
+        if request.POST.get('warranty_expiry_date') and not warranty_expiry_date:
+            messages.error(request, 'Please enter a valid warranty expiry date.')
+            return redirect('edit_bill', pk=bill.pk)
+
+        # Reset reminder status if warranty expiry date changes
+        if bill.warranty_expiry_date != warranty_expiry_date:
+            bill.seven_day_reminder_sent = False
+            bill.expiry_day_reminder_sent = False
+
+        # Update bill details
+        bill.product_name = product_name
+        bill.invoice_number = invoice_number
+        bill.store_name = store_name
+        bill.category = category
+        bill.purchase_date = purchase_date
+        bill.amount = amount
+        bill.warranty_expiry_date = warranty_expiry_date
+
+        # Replace bill file only if a new file is selected
+        if request.FILES.get('bill_file'):
+            bill.bill_file = request.FILES['bill_file']
+
+        # Replace warranty file only if a new file is selected
+        if request.FILES.get('warranty_file'):
+            bill.warranty_file = request.FILES['warranty_file']
+
+        bill.save()
+
+        messages.success(request, 'Bill updated successfully!')
+
+        return redirect('my_bills')
+
+    return render(request, 'edit_bill.html', {
+        'bill': bill
+    })
+
+# ================= DELETE BILL =================
+
+@login_required(login_url='login')
+def delete_bill(request, pk):
+
+    if request.method == 'POST':
+
+        bill = get_object_or_404(
+            Bill,
+            pk=pk,
+            user=request.user
+        )
+
+        # Delete uploaded files from storage
+        if bill.bill_file:
+            bill.bill_file.delete(save=False)
+
+        if bill.warranty_file:
+            bill.warranty_file.delete(save=False)
+
+        bill.delete()
+
+        messages.success(request, 'Bill deleted successfully!')
+        if request.POST.get('next') == 'warranty_tracker':
+            return redirect('warranty_tracker')
+
+        return redirect('my_bills')

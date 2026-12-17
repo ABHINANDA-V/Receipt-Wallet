@@ -56,4 +56,32 @@ urlpatterns = [
         name='recent_history'
     ),
 
+    # Download Bill
+    path(
+    'download-bill/<int:pk>/',
+    views.download_bill,
+    name='download_bill'
+    ),
+
+    # Download Warranty
+    path(
+    'download-warranty/<int:pk>/',
+    views.download_warranty,
+    name='download_warranty'
+    ),
+
+    # Edit Bill
+    path(
+    'edit-bill/<int:pk>/',
+    views.edit_bill,
+    name='edit_bill'
+    ),
+
+    # Delete Bill
+    path(
+    'delete-bill/<int:pk>/',
+    views.delete_bill,
+    name='delete_bill'
+    ),
+
 ]
