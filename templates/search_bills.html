@@ -7,9 +7,9 @@
 
 <div class="container-fluid">
 
-    <h3 class="fw-bold mb-1">Search Bills</h3>
+    <h3 class="fw-bold page-heading mb-1">Search Bills</h3>
 
-    <p class="text-muted mb-4">
+    <p class="page-subheading mb-4">
         Find your purchase bills easily.
     </p>
 
@@ -23,7 +23,7 @@
 
                     <div class="col-12 col-lg-4">
 
-                        <label class="form-label">Product Name</label>
+                        <label class="fw-bold form-label">Product Name</label>
 
                         <input type="text"
                                name="q"
@@ -36,7 +36,7 @@
 
                     <div class="col-12 col-lg-3">
 
-                        <label class="form-label">Category</label>
+                        <label class="fw-bold form-label">Category</label>
 
                         <select name="category" class="form-select">
 
@@ -58,7 +58,7 @@
 
                     <div class="col-6 col-lg-2">
 
-                        <label class="form-label">From Date</label>
+                        <label class="fw-bold form-label">From Date</label>
 
                         <input type="date"
                                name="start_date"
@@ -70,7 +70,7 @@
 
                     <div class="col-6 col-lg-2">
 
-                        <label class="form-label">To Date</label>
+                        <label class="fw-bold form-label">To Date</label>
 
                         <input type="date"
                                name="end_date"
@@ -101,7 +101,7 @@
 
         <div class="card-body">
 
-            <h5 class="fw-bold mb-3">
+            <h5 class="fw-bold page-subsubheading mb-3">
                 Search Results ({{ bills|length }})
             </h5>
 
@@ -109,13 +109,13 @@
 
                 <table class="table table-hover align-middle">
 
-                    <thead>
+                    <thead class="table-light">
                         <tr>
-                            <th>Product</th>
-                            <th>Category</th>
-                            <th>Date</th>
-                            <th>Amount</th>
-                            <th>Action</th>
+                            <th class="text-primary">Product</th>
+                            <th class="text-primary">Category</th>
+                            <th class="text-primary">Date</th>
+                            <th class="text-primary">Amount</th>
+                            <th class="text-primary">Action</th>
                         </tr>
                     </thead>
 

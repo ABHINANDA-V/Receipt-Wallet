@@ -7,16 +7,17 @@
 <div class="container-fluid">
 
     <div class="mb-4">
-        <h3 class="fw-bold">Edit Bill</h3>
-        <p class="text-muted">Update your bill details.</p>
+        <h3 class="fw-bold page-heading">Edit Bill</h3>
+        <p class="page-subheading">Update your bill details.</p>
     </div>
 
+    <!-- Alert -->
     {% if messages %}
-        {% for message in messages %}
-            <div class="alert alert-{{ message.tags }}">
-                {{ message }}
-            </div>
-        {% endfor %}
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }}">
+        {{ message }}
+    </div>
+    {% endfor %}
     {% endif %}
 
     <div class="card border-0 shadow-sm rounded-4">
@@ -31,43 +32,33 @@
 
                     <!-- Product Name -->
                     <div class="col-12 col-md-6">
-                        <label class="form-label">Product Name *</label>
-                        <input type="text"
-                               name="product_name"
-                               class="form-control"
-                               value="{{ bill.product_name }}"
-                               required>
+                        <label class="fw-bold form-label">Product Name *</label>
+                        <input type="text" name="product_name" class="form-control" value="{{ bill.product_name }}"
+                            required>
                     </div>
 
                     <!-- Invoice Number -->
                     <div class="col-12 col-md-6">
-                        <label class="form-label">Invoice Number</label>
-                        <input type="text"
-                               name="invoice_number"
-                               class="form-control"
-                               value="{{ bill.invoice_number }}">
+                        <label class="fw-bold form-label">Invoice Number</label>
+                        <input type="text" name="invoice_number" class="form-control" value="{{ bill.invoice_number }}">
                     </div>
 
                     <!-- Store Name -->
                     <div class="col-12 col-md-6">
-                        <label class="form-label">Store Name</label>
-                        <input type="text"
-                               name="store_name"
-                               class="form-control"
-                               value="{{ bill.store_name }}">
+                        <label class="fw-bold form-label">Store Name</label>
+                        <input type="text" name="store_name" class="form-control" value="{{ bill.store_name }}">
                     </div>
 
                     <!-- Category -->
                     <div class="col-12 col-md-6">
-                        <label class="form-label">Category *</label>
+                        <label class="fw-bold form-label">Category *</label>
 
                         <select name="category" class="form-select" required>
 
                             {% for value, label in bill.CATEGORY_CHOICES %}
-                                <option value="{{ value }}"
-                                    {% if bill.category == value %}selected{% endif %}>
-                                    {{ label }}
-                                </option>
+                            <option value="{{ value }}" {% if bill.category == value %}selected{% endif %}>
+                                {{ label }}
+                            </option>
                             {% endfor %}
 
                         </select>
@@ -75,43 +66,32 @@
 
                     <!-- Purchase Date -->
                     <div class="col-12 col-md-6">
-                        <label class="form-label">Purchase Date *</label>
-                        <input type="date"
-                               name="purchase_date"
-                               class="form-control"
-                               value="{{ bill.purchase_date|date:'Y-m-d' }}"
-                               required>
+                        <label class="fw-bold form-label">Purchase Date *</label>
+                        <input type="date" name="purchase_date" class="form-control"
+                            value="{{ bill.purchase_date|date:'Y-m-d' }}" required>
                     </div>
 
                     <!-- Amount -->
                     <div class="col-12 col-md-6">
-                        <label class="form-label">Amount (₹) *</label>
-                        <input type="number"
-                               name="amount"
-                               class="form-control"
-                               value="{{ bill.amount }}"
-                               min="0.01"
-                               step="0.01"
-                               required>
+                        <label class="fw-bold form-label">Amount (₹) *</label>
+                        <input type="number" name="amount" class="form-control" value="{{ bill.amount }}" min="0.01"
+                            step="0.01" required>
                     </div>
 
                     <!-- Bill File -->
                     <div class="col-12 col-md-6">
 
-                        <label class="form-label">Bill Document</label>
+                        <label class="fw-bold form-label">Bill Document</label>
 
-                        <input type="file"
-                               name="bill_file"
-                               class="form-control"
-                               accept="image/*,.pdf">
+                        <input type="file" name="bill_file" class="form-control" accept="image/*,.pdf">
 
                         {% if bill.bill_file %}
-                            <small class="text-muted">
-                                Current file:
-                                <a href="{{ bill.bill_file.url }}" target="_blank">
-                                    View Bill
-                                </a>
-                            </small>
+                        <small class="text-muted">
+                            Current file:
+                            <a href="{{ bill.bill_file.url }}" target="_blank">
+                                View Bill
+                            </a>
+                        </small>
                         {% endif %}
 
                     </div>
@@ -119,20 +99,17 @@
                     <!-- Warranty File -->
                     <div class="col-12 col-md-6">
 
-                        <label class="form-label">Warranty Document</label>
+                        <label class="fw-bold form-label">Warranty Document</label>
 
-                        <input type="file"
-                               name="warranty_file"
-                               class="form-control"
-                               accept="image/*,.pdf">
+                        <input type="file" name="warranty_file" class="form-control" accept="image/*,.pdf">
 
                         {% if bill.warranty_file %}
-                            <small class="text-muted">
-                                Current file:
-                                <a href="{{ bill.warranty_file.url }}" target="_blank">
-                                    View Warranty
-                                </a>
-                            </small>
+                        <small class="text-muted">
+                            Current file:
+                            <a href="{{ bill.warranty_file.url }}" target="_blank">
+                                View Warranty
+                            </a>
+                        </small>
                         {% endif %}
 
                     </div>
@@ -140,12 +117,10 @@
                     <!-- Warranty Expiry -->
                     <div class="col-12 col-md-6">
 
-                        <label class="form-label">Warranty Expiry Date</label>
+                        <label class="fw-bold form-label">Warranty Expiry Date</label>
 
-                        <input type="date"
-                               name="warranty_expiry_date"
-                               class="form-control"
-                               value="{{ bill.warranty_expiry_date|date:'Y-m-d' }}">
+                        <input type="date" name="warranty_expiry_date" class="form-control"
+                            value="{{ bill.warranty_expiry_date|date:'Y-m-d' }}">
 
                     </div>
 
@@ -158,8 +133,7 @@
                     Update Bill
                 </button>
 
-                <a href="{% url 'my_bills' %}"
-                   class="btn btn-outline-secondary px-4">
+                <a href="{% url 'my_bills' %}" class="btn btn-outline-secondary px-4">
                     Cancel
                 </a>
 

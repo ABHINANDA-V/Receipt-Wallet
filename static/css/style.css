@@ -291,6 +291,31 @@ footer
     color:white;
 }
 
+/* =================Common Page Headings====================== */
+.page-heading
+{
+    color: var(--primary-color);
+    font-size: 35px;
+    margin-top: 20px;
+}
+.page-subheading
+{
+    color:var(--secondary-color);
+    font-size: 20px;
+    font-style: italic;
+}
+
+.form-label
+{
+    color: var(--primary-color)!important;
+}
+
+.page-subsubheading
+{
+    color: var(--primary-color);
+}
+
+
 
 /*================== Upload Bill Page ===========================*/
 
